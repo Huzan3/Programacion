@@ -1,0 +1,160 @@
+// Ejemplo de código Java que demuestra conceptos básicos
+// Incluye palabras reservadas, operadores, tipos de datos, etc.
+// Este código es un programa simple que realiza operaciones y muestra resultados.
+
+package ejemplos;  // Palabra reservada: package - Declara el paquete
+
+import java.util.Scanner;  // Palabra reservada: import - Incluye clases externas
+
+// Palabra reservada: class - Declara una clase
+public class EjemploConceptos {  // Modificador de acceso: public
+
+    // Palabra reservada: static - Método estático
+    // Palabra reservada: final - Constante
+    private static final double PI = 3.14159;  // Tipo primitivo: double, Modificador: final
+
+    // Método principal
+    public static void main(String[] args) {
+        // Tipos primitivos
+        int entero = 10;  // Tipo: int
+        float flotante = 5.5f;  // Tipo: float
+        double doble = 3.14;  // Tipo: double
+        boolean booleano = true;  // Tipo: boolean
+        char caracter = 'A';  // Tipo: char
+        byte byteVar = 127;  // Tipo: byte
+        short shortVar = 32767;  // Tipo: short
+        long longVar = 9223372036854775807L;  // Tipo: long
+
+        // Operadores aritméticos
+        int suma = entero + 5;  // +
+        int resta = entero - 3;  // -
+        int multiplicacion = entero * 2;  // *
+        int division = entero / 2;  // /
+        int modulo = entero % 3;  // %
+
+        // Operadores relacionales
+        boolean igual = (entero == 10);  // ==
+        boolean diferente = (entero != 5);  // !=
+        boolean mayor = (entero > 5);  // >
+        boolean menor = (entero < 15);  // <
+        boolean mayorIgual = (entero >= 10);  // >=
+        boolean menorIgual = (entero <= 10);  // <=
+
+        // Operadores de asignación
+        entero += 5;  // += (equivalente a entero = entero + 5)
+        entero -= 3;  // -=
+        entero *= 2;  // *=
+        entero /= 2;  // /=
+        entero %= 3;  // %=
+
+        // Operadores unarios
+        entero++;  // ++ (incremento)
+        entero--;  // -- (decremento)
+        int negativo = -entero;  // - (unary minus)
+        boolean negado = !booleano;  // ! (negación lógica)
+
+        // Operador ternario
+        String resultado = (entero > 0) ? "Positivo" : "No positivo";
+
+        // Flujo de control: if-else
+        if (entero > 0) {
+            System.out.println("Entero es positivo");
+        } else {
+            System.out.println("Entero no es positivo");
+        }
+
+        // Flujo de control: switch
+        switch (entero) {
+            case 1:
+                System.out.println("Uno");
+                break;
+            case 2:
+                System.out.println("Dos");
+                break;
+            default:
+                System.out.println("Otro");
+        }
+
+        // Bucles: for
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Iteración for: " + i);
+        }
+
+        // Bucles: while
+        int contador = 0;
+        while (contador < 3) {
+            System.out.println("Iteración while: " + contador);
+            contador++;
+        }
+
+        // Bucles: do-while
+        int otroContador = 0;
+        do {
+            System.out.println("Iteración do-while: " + otroContador);
+            otroContador++;
+        } while (otroContador < 3);
+
+        // Manejo de excepciones: try-catch
+        try {
+            int divisionCero = 10 / 0;  // Genera excepción
+        } catch (ArithmeticException e) {
+            System.out.println("Error: División por cero");
+        } finally {
+            System.out.println("Bloque finally ejecutado");
+        }
+
+        // Palabras para valores constantes
+        System.out.println("Verdadero: " + true);
+        System.out.println("Falso: " + false);
+        Object objetoNulo = null;  // null
+
+        // Creación de instancia: new
+        Scanner scanner = new Scanner(System.in);  // new
+
+        // this y super se usarían en clases con herencia, ejemplo simple:
+        // Asumamos una subclase, pero para simplicidad, omitimos por ahora.
+
+        // Tipos no primitivos: String (cadena), array
+        String cadena = "Hola Mundo";  // Tipo no primitivo: String
+        int[] array = new int[5];  // Array
+        array[0] = 1;
+
+        // Salida de ejemplo
+        System.out.println("Resultado ternario: " + resultado);
+        System.out.println("Constante PI: " + PI);
+
+        // Cerrar scanner (buena práctica)
+        scanner.close();
+    }
+}
+
+// Ejemplo de interfaz y herencia
+// Palabra reservada: interface - Declara una interfaz
+interface MiInterfaz {
+    void metodoInterfaz();
+}
+
+// Palabra reservada: enum - Enumerado
+enum DiaSemana {
+    LUNES, MARTES, MIERCOLES
+}
+
+// Clase que extiende y implementa
+// Palabra reservada: extends - Herencia
+// Palabra reservada: implements - Implementa interfaz
+class SubClase extends EjemploConceptos implements MiInterfaz {
+    // Sobrescrita de método
+    @Override
+    public void metodoInterfaz() {
+        System.out.println("Implementación de interfaz");
+    }
+
+    // Uso de super y this
+    public SubClase() {
+        super();  // Llama al constructor de superclase
+        this.metodoInterfaz();  // this referencia al método actual
+    }
+}
+
+// Otros modificadores como abstract, synchronized, etc., se pueden agregar en contextos específicos.
+// Por ejemplo: abstract class ClaseAbstracta { abstract void metodoAbstracto(); }
